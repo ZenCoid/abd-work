@@ -1,0 +1,20 @@
+Lab 13 - Task 3
+
+PID:
+     11472
+
+Where it gets stuck:
+The program gets stuck in the while (!networkReady) loop.
+
+Why:
+When photo 3 starts, networkReady becomes false. It never changes back, so the loop keeps running.
+
+How I fixed it:
+I changed networkReady to true in the Locals window.
+
+Result:
+The program continued and uploaded the remaining photos. It printed:
+All photos uploaded.
+
+How I would fix the code:
+Instead of staying stuck in an endless while (!networkReady) loop, I would check if the connection comes back (or add a retry limit / reconnect check) so it doesn't spin forever if the network drops.
